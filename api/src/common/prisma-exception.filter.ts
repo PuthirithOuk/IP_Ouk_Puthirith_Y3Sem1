@@ -1,4 +1,10 @@
-import { ArgumentsHost, Catch, HttpException } from '@nestjs/common';
+import {
+  ArgumentsHost,
+  Catch,
+  ConflictException,
+  HttpException,
+  NotFoundException,
+} from '@nestjs/common';
 import { BaseExceptionFilter } from '@nestjs/core';
 import { Prisma } from '../generated/prisma/client.js';
 
@@ -20,6 +26,14 @@ export function toHttpException(
   // TODO C1: P2002 (unique constraint) -> ConflictException,
   // P2025 (row not found) -> NotFoundException, P2003 (foreign key) -> ConflictException.
   // Any other code: return undefined (Nest answers 500).
-  void e;
+  switch (e.code) {
+    case 'P2002': // unique constraint
+      return new ConflictException('That value is already in use');
+    case 'P2025': // row not found
+      return new NotFoundException('Record not found');
+    case 'P2003': // foreign key
+      return new ConflictException('This conflicts with a related record');
+    default:
   return undefined;
+  }
 }

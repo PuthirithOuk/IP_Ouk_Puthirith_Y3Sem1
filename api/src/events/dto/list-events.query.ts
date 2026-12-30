@@ -27,4 +27,24 @@ export class ListEventsQuery {
   // TODO A1: sort (one of SORT_FIELDS, default 'startsAt'), order ('asc' | 'desc',
   // default 'asc'), page (integer from 1, default 1) and pageSize (integer 1 to 50,
   // default 10). Query values arrive as strings: use @Type(() => Number).
+    @IsOptional()
+  @IsIn(SORT_FIELDS)
+  sort?: (typeof SORT_FIELDS)[number] = 'startsAt';
+
+  @IsOptional()
+  @IsIn(['asc', 'desc'])
+  order?: 'asc' | 'desc' = 'asc';
+
+  @IsOptional()
+  @Type(() => Number)
+  @IsInt()
+  @Min(1)
+  page?: number = 1;
+
+  @IsOptional()
+  @Type(() => Number)
+  @IsInt()
+  @Min(1)
+  @Max(50)
+  pageSize?: number = 10;
 }

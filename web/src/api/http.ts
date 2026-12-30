@@ -42,7 +42,8 @@ export async function request<T>(path: string, init: RequestInit = {}): Promise<
     res = await fetch(BASE_URL + path, {
       ...init,
       headers: {
-        "Content-Type": "application/json",
+        // With FormData the browser sets Content-Type itself, including the boundary
+        ...(init.body instanceof FormData ? {} : { "Content-Type": "application/json" }),
         // Send the token with every request once logged in
         ...(token ? { Authorization: `Bearer ${token}` } : {}),
         ...init.headers,

@@ -34,11 +34,19 @@ export class EventsService {
     };
     // TODO A2: one page, sorted as asked (with id as a tie-breaker), and the
     // total number of matching events. Run findMany and count in one $transaction.
-    const items = await this.prisma.event.findMany({
-      where,
-      orderBy: { startsAt: 'asc' },
-    });
-    return { items, total: items.length, page: 1, pageSize: items.length };
+    const { sort = 'startsAt', order = 'asc', page = 1, pageSize = 10 } = query;
+
+    const [items, total] = await this.prisma.$transaction([
+      this.prisma.event.findMany({
+        where,
+        orderBy: [{ [sort]: order }, { id: 'asc' }],
+        skip: (page - 1) * pageSize,
+        take: pageSize,
+      }),
+      this.prisma.event.count({ where }),
+    ]);
+
+    return { items, total, page, pageSize };
   }
 
   async findOne(id: number): Promise<Event> {

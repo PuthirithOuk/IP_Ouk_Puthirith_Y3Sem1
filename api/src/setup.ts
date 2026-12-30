@@ -6,6 +6,7 @@ import helmet from 'helmet';
 import { resolve } from 'node:path';
 import { PrismaExceptionFilter } from './common/prisma-exception.filter.js';
 import { requestLogger } from './common/request-logger.js';
+import { DocumentBuilder, SwaggerModule } from '@nestjs/swagger';
 
 // Shared by main.ts and the e2e tests, so tests run the app exactly as it runs for real
 export function configureApp(app: NestExpressApplication) {
@@ -44,4 +45,11 @@ export function configureApp(app: NestExpressApplication) {
 
   // TODO D1: API documentation at /docs (and /docs-json) with SwaggerModule and a
   // DocumentBuilder: title 'Campus Events API', version, and bearer authentication.
+    const swaggerConfig = new DocumentBuilder()
+      .setTitle('Campus Events API')
+      .setVersion('1.0')
+      .addBearerAuth()
+      .build();
+    const document = SwaggerModule.createDocument(app, swaggerConfig);
+    SwaggerModule.setup('docs', app, document);
 }

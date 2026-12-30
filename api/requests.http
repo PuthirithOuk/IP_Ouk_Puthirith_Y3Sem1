@@ -69,6 +69,15 @@ GET {{api}}/events?sort=title&order=asc&page=2&pageSize=2
 ### Week 11: too many rows at once: 400
 GET {{api}}/events?pageSize=500
 
+### Week 11: sorting by a secret field: 400
+GET {{api}}/events?sort=passwordHash
+
+### Page and Sort
+GET {{api}}/events?sort=title&order=asc&page=2&pageSize=2
+
+### Page size too large
+GET {{api}}/events?pageSize=500
+
 ### Week 11: upload a picture as the organiser (put a picture called event.png next to this file)
 POST {{api}}/events/1/image
 Authorization: Bearer {{orgLogin.response.body.accessToken}}
@@ -78,5 +87,5 @@ Content-Type: multipart/form-data; boundary=----CampusEvents
 Content-Disposition: form-data; name="image"; filename="event.png"
 Content-Type: image/png
 
-< ./event.png
+< C:\Users\USER\Pictures\catdrinking.png
 ------CampusEvents--

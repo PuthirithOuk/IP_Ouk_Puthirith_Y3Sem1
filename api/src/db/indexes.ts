@@ -7,4 +7,6 @@ export const INDEXES: readonly string[] = [
   // 1. one for the list sorted by title (Q2)
   // 2. one for "one genre, sorted by title" (Q1 and Q3): an index on two columns, (genre, title)
   // Run `npm run explain` again and compare.
+  'CREATE INDEX books_title ON books (title)',
+  'CREATE INDEX books_genre_title ON books (genre, title)',
 ];

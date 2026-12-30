@@ -3,7 +3,6 @@ import { createRouter, createWebHistory, type RouterHistory } from "vue-router";
 import BooksPage from "./pages/BooksPage.vue";
 import BookPage from "./pages/BookPage.vue";
 import ReservationsPage from "./pages/ReservationsPage.vue";
-import HelpPage from "./pages/HelpPage.vue";
 import { focusMainHeading } from "./focus";
 
 export const SITE = "Campus Library";
@@ -26,7 +25,8 @@ export function makeRouter(history: RouterHistory = createWebHistory()) {
         // TODO C1: the help pages are 250 kB, and every visitor downloads them on the first page.
         // Make this route lazy: replace HelpPage with () => import("./pages/HelpPage.vue")
         // and delete the `import HelpPage` line at the top of this file.
-        component: HelpPage,
+                // Lazy route: downloaded only when someone opens Help
+        component: () => import("./pages/HelpPage.vue"),
         meta: { title: "Help" },
       },
     ],

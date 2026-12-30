@@ -14,7 +14,9 @@ export class ReservationsController {
   }
 
   // One student's reservations: personal data (TODO B4)
+    // One student's reservations: personal data, never stored
   @Get()
+  @NoStore()
   forStudent(@Query() query: ListReservationsQuery) {
     return this.reservations.forStudent(query.studentId);
   }

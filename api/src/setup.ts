@@ -19,6 +19,8 @@ export function configureApp(app: INestApplication) {
   );
   // TODO B3: gzip every answer bigger than 1 kB (smaller ones are not worth the work).
   // One line: app.use(compression({ threshold: 1024 }));
+    // Gzip every answer bigger than 1 kB (smaller ones are not worth the work)
+  app.use(compression({ threshold: 1024 }));
   // The Vue app runs on another port. exposedHeaders lets its code read X-Query-Count.
   app.enableCors({ origin: config.get('WEB_ORIGIN'), exposedHeaders: ['X-Query-Count'] });
 }

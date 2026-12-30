@@ -4,22 +4,25 @@ Fill in "Before" in Part A, and "After" in Part E.
 
 | What | How | Before | After |
 | --- | --- | --- | --- |
-| SQL queries for one `GET /books` | `X-Query-Count` header (DevTools, Network, Headers) | | |
-| Q1 time, plan | `npm run explain` in `api/` | | |
-| Q2 time, plan | `npm run explain` | | |
-| Q3 time, plan | `npm run explain` | | |
-| Q4 time, plan | `npm run explain` | | |
-| Bytes of `GET /books?pageSize=50` | `curl` with `Accept-Encoding: gzip` (handout, Part A) | | |
-| First download: `index-….js` | `npm run build` in `web/` (size and gzip size) | | |
-| List page: Performance / Accessibility / Best practices / SEO | Lighthouse, Desktop | | |
-| List page: LCP / CLS | Lighthouse, Desktop | | |
-| Book page (`/books/1`): the 4 scores | Lighthouse, Desktop | | |
+| SQL queries for one `GET /books` | `X-Query-Count` header (DevTools, Network, Headers) | 14 | |
+| Q1 time, plan | `npm run explain` in `api/` | 2.73 ms, SCAN books | |
+| Q2 time, plan | `npm run explain` | 3.09 ms, SCAN books + USE TEMP B-TREE FOR ORDER BY | |
+| Q3 time, plan | `npm run explain` | 2.98 ms, SCAN books + USE TEMP B-TREE FOR ORDER BY | |
+| Q4 time, plan | `npm run explain` | 4.31 ms, SCAN books | |
+| Bytes of `GET /books?pageSize=50` | `curl` with `Accept-Encoding: gzip` (handout, Part A) | 7861 | |
+| First download: `index-….js` | `npm run build` in `web/` (size and gzip size) | 349.30 kB, gzip 60.14 kB | |
+| List page: Performance / Accessibility / Best practices / SEO | Lighthouse, Desktop | 100 / 80 / 100 / 83 | |
+| List page: LCP / CLS | Lighthouse, Desktop | 0.5 s / 0.033 | |
+| Book page (`/books/1`): the 4 scores | Lighthouse, Desktop | 100 / 90 / 100 / 92 | |
 
 Problems Lighthouse showed on the list page (Part A):
 
-1.
-2.
-3.
+1. Images do not have alt attributes.
+2. The genre list (select element) has no label.
+3. Text and background colours do not have enough contrast.
+4. The html element has no lang attribute.
+5. Headings are not in order.
+6. The page has no meta description.
 
 Problems that only the keyboard test showed (Part E):
 
